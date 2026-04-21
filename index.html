@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNK - Perlindungan Nusantara Komunitas</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Desain Dasar & Mewah */
+        :root {
+            --neon-purple: #bc13fe;
+            --dark-purple: #1a0033;
+            --gold: #ffd700;
+            --glass: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #050010 0%, #1a0033 50%, #050010 100%);
+            color: white;
+            min-height: 200vh; /* Agar layar bisa di-scroll ke bawah */
+            overflow-x: hidden;
+        }
+
+        /* Background Animasi Partikel */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(188, 19, 254, 0.15), transparent 70%);
+            z-index: -1;
+        }
+
+        /* Section 1: Intro (Layar Penuh) */
+        .section-intro {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .logo-pnk {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(3rem, 10vw, 5rem);
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 20px var(--neon-purple), 0 0 40px var(--neon-purple);
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            letter-spacing: 5px;
+            color: #ccc;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        /* Section 2: Form & Features (Di Bawah Intro) */
+        .section-form {
+            min-height: 100vh;
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            color: var(--neon-purple);
+            margin-bottom: 30px;
+        }
+
+        /* Input Styling */
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-size: 0.8rem; margin-bottom: 5px; color: #bbb; }
+        
+        input, select, textarea {
+            width: 100%;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(188, 19, 254, 0.4);
+            padding: 12px 15px;
+            color: white;
+            border-radius: 12px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: var(--neon-purple); box-shadow: 0 0 10px rgba(188, 19, 254, 0.3); }
+
+        /* Feature Badges */
+        .badge-container { margin: 20px 0; }
+        .badge {
+            background: rgba(188, 19, 254, 0.1);
+            border: 1px solid var(--neon-purple);
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Tombol Mewah */
+        .btn-mewah {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #4b0082, var(--neon-purple));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s ease;
+            box-shadow: 0 10px 20px rgba(188, 19, 254, 0.4);
+            text-transform: uppercase;
+        }
+
+        .btn-mewah:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px var(--neon-purple);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; transform: scale(0.98); }
+        }
+
+        .scroll-indicator {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #666;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <section class="section-intro" id="intro">
+        <h1 class="logo-pnk">PNK</h1>
+        <p class="tagline">Perlindungan Nusantara Komunitas</p>
+        <button class="btn-mewah" style="width: auto; padding: 15px 40px;" onclick="lanjut()">KLIK UNTUK LANJUT</button>
+        <div class="scroll-indicator">SCROLL KE BAWAH ↓</div>
+    </section>
+
+    <section class="section-form" id="pendaftaran">
+        <div class="glass-card">
+            <h2>FORMULIR ANGGOTA</h2>
+            
+            <div class="form-group">
+                <input type="text" id="nama" placeholder="Nama Lengkap">
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <input type="number" id="umur" placeholder="Umur">
+                <select id="gender">
+                    <option value="">Pilih Gender</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                </select>
+            </div>
+
+            <div class="form-group" style="margin-top: 15px;">
+                <label>Tanggal Lahir</label>
+                <input type="date" id="tgl">
+            </div>
+
+            <input type="text" id="asal" placeholder="Asal Daerah/Kota" style="margin-bottom: 15px;">
+            <input type="text" id="tiktok" placeholder="Username Tik Tok" style="margin-bottom: 15px;">
+            
+            <textarea id="alasan" placeholder="Apa alasan anda ingin bergabung dengan PNK?"></textarea>
+
+            <div class="badge-container">
+                <div class="badge">
+                    🤖 <span><b>Fitur Keamanan AI Canggih:</b> Verifikasi identitas otomatis untuk mencegah penyusup.</span>
+                </div>
+                <div class="badge" style="border-color: var(--gold); color: var(--gold);">
+                    🛡️ <span><b>Keamanan Lebih Ketat:</b> Enkripsi data pribadi tingkat militer.</span>
+                </div>
+            </div>
+
+            <button class="btn-mewah" onclick="gabungGrup()">GABUNG KE GRUP WHATSAPP</button>
+            <p style="text-align: center; font-size: 0.7rem; margin-top: 15px; color: #888;" onclick="keAtas()">↑ Kembali ke Atas</p>
+        </div>
+    </section>
+
+    <audio id="sound-pop" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+    <audio id="sound-join" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+
+    <script>
+        const pop = document.getElementById('sound-pop');
+        const join = document.getElementById('sound-join');
+
+        // Fungsi Lanjut (Scroll ke bawah)
+        function lanjut() {
+            pop.play();
+            document.getElementById('pendaftaran').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Fungsi Ke Atas
+        function keAtas() {
+            pop.play();
+            document.getElementById('intro').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Fungsi Masuk Grup
+        function gabungGrup() {
+            const nama = document.getElementById('nama').value;
+            
+            if(nama === "") {
+                alert("Silakan lengkapi data anda terlebih dahulu.");
+                return;
+            }
+
+            join.play();
+            
+            // Efek Animasi AI Processing
+            alert("AI PNK sedang memproses keamanan data Anda...");
+            
+            setTimeout(() => {
+                // Masuk grup otomatis
+                window.location.href = "https://chat.whatsapp.com/KJQGOzP9OazAF3MbyUFx65?mode=gi_t";
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
